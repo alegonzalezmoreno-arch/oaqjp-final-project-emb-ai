@@ -1,0 +1,7 @@
+"""Módulo web para clasificar emociones."""
+import flask
+from EmotionDetection.emotion_detection import emotion_detector as evaluar
+sitio = flask.Flask(__name__)
+@sitio.get("/emotionDetector")
+def procesar():
+    """Analisis del texto enviado y devuelve el resultado requerido."""
