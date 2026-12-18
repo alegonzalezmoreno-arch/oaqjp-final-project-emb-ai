@@ -1,7 +1,7 @@
-"""Módulo web para clasificar emociones."""
-import flask
-from EmotionDetection.emotion_detection import emotion_detector as evaluar
-sitio = flask.Flask(__name__)
-@sitio.get("/emotionDetector")
-def procesar():
-    """Analisis del texto enviado y devuelve el resultado requerido."""
+"""Aplicación Flask de emociones."""
+import flask as fw
+from EmotionDetection.emotion_detection import emotion_detector as analizar
+srv = fw.Flask(__name__)
+@srv.get("/emotionDetector")
+def detectar():
+    r = analizar(fw.request.args.get("textToAnalyze")); return "Invalid text! Please try again!" if r["dominant_emotion"] is None else f"For the given statement, the system response is 'anger': {r['anger']}, 'disgust': {r['disgust']}, 'fear': {r['fear']}, 'joy': {r['joy']} and 'sadness': {r['sadness']}. The dominant emotion is {r['dominant_emotion']}."
