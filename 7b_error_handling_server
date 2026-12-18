@@ -1,6 +1,7 @@
-from flask import Flask, render_template, request
-from EmotionDetection.emotion_detection import emotion_detector
-web = Flask("Detector")
-@web.route("/emotionDetector")
-def analizar():
-    res = emotion_detector(request.args.get("textToAnalyze"))
+
+import flask as fl
+from EmotionDetection.emotion_detection import emotion_detector as detect
+srv = fl.Flask("Emociones")
+@srv.route("/emotionDetector")
+def check():
+    out = detect(fl.request.args.get("textToAnalyze")); return "Invalid text! Please try again!" if out["dominant_emotion"] is None else f"For the given statement, the system response is 'anger': {out['anger']}, 'disgust': {out['disgust']}, 'fear': {out['fear']}, 'joy': {out['joy']} and 'sadness': {out['sadness']}. The dominant emotion is {out['dominant_emotion']}."
