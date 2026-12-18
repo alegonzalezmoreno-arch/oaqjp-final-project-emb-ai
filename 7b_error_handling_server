@@ -1,0 +1,6 @@
+from flask import Flask, render_template, request
+from EmotionDetection.emotion_detection import emotion_detector
+web = Flask("Detector")
+@web.route("/emotionDetector")
+def analizar():
+    res = emotion_detector(request.args.get("textToAnalyze"))
