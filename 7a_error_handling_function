@@ -1,8 +1,8 @@
 import json, requests
-def emotion_detector(texto):
-    ruta = "https://skills.network" + "watson.runtime.nlp.v1/NlpService/EmotionPredict"
-    res = requests.post(ruta, json={"raw_document": {"text": texto}}, headers={"grpc-metadata-mm-model-id": "emotion_aggregated-workflow_lang_en_stock"})
-    claves = ("anger", "disgust", "fear", "joy", "sadness")
-    if res.status_code == 400: return {c: None for c in (*claves, "dominant_emotion")}
-    valores = json.loads(res.text)["emotionPredictions"][0]["emotion"]
-    return {c: valores[c] for c in claves} | {"dominant_emotion": max(valores, key=valores.get)}
+def emotion_detector(entrada):
+    destino = "https://sn-watson-emotion.labs." + "skills.network/v1/watson.runtime.nlp.v1/NlpService/EmotionPredict"
+    peticion = requests.post(destino, json={"raw_document": {"text": entrada}}, headers={"grpc-metadata-mm-model-id": "emotion_aggregated-workflow_lang_en_stock"})
+    campos = ("anger", "disgust", "fear", "joy", "sadness")
+    if peticion.status_code == 400: return {k: None for k in (*campos, "dominant_emotion")}
+    salida = json.loads(peticion.text)["emotionPredictions"][0]["emotion"]
+    return {k: salida[k] for k in campos} | {"dominant_emotion": max(salida, key=salida.get)}
